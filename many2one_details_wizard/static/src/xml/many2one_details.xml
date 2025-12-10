@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web.Many2One" t-inherit-mode="extension">
+
+        <!-- Readonly mode -->
+        <xpath expr="//div[hasclass('o_many2one')]/t[@t-if='props.readonly']" position="replace">
+            <t t-if="props.readonly">
+                <t t-if="props.value">
+                    <div class="d-flex align-items-center w-100" style="flex-flow: row nowrap;">
+                        <t t-if="hasLinkButton">
+                            <i class="fa fa-info-circle me-2 text-primary o_m2o_info_icon"
+                            style="cursor: pointer; flex: 0 0 auto;"
+                            t-on-click.stop="openRelatedRecordWizard"
+                            title="Open Details"/>
+                        </t>
+                        <t t-if="props.canOpen">
+                            <a class="o_form_uri text-truncate d-inline-block w-100 align-bottom" t-att-class="props.linkCssClass" t-att-href="linkHref" t-on-click.prevent.stop="() => this.openRecord('action')" t-esc="displayName" t-att-title="displayName"/>
+                        </t>
+                        <t t-else="">
+                            <span t-esc="displayName" t-att-title="displayName" class="text-truncate d-inline-block w-100 align-bottom"/>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </xpath>
+
+        <!-- Edit mode -->
+        <xpath expr="//div[hasclass('o_field_many2one_selection')]" position="replace">
+                <div class="o_field_many2one_selection" t-ref="root">
+                    <t t-if="hasLinkButton">
+                        <i t-if="!props.readonly and props.value"
+                        class="fa fa-info-circle me-1 text-primary o_m2o_info_icon"
+                        style="cursor: pointer;align-self: center;"
+                        t-on-click.stop="openRelatedRecordWizard"
+                        title="Open Details"/>
+                    </t>
+                    <Many2XAutocomplete t-props="many2XAutocompleteProps"/>
+                    <t t-if="hasLinkButton">
+                        <button class="o_external_button btn btn-link text-action px-1" draggable="false" tabindex="-1" type="button" aria-label="Internal link" data-tooltip="Internal link" t-custom-click="(_, isMiddleClick) => this.openRecord(isMiddleClick ? 'tab' : env.inDialog ? 'dialog' : 'action')">
+                            <i class="oi" t-att-class="env.inDialog ? 'oi-launch' : 'oi-arrow-right'"/>
+                        </button>
+                    </t>
+                    <t t-if="hasBarcodeButton">
+                        <button class="btn ms-3 o_barcode" draggable="false" tabindex="-1" type="button" aria-label="Scan barcode" data-tooltip="Scan barcode" t-on-click="() => this.openBarcodeScanner()"/>
+                    </t>
+                </div>
+        </xpath>
+
+    </t>
+
+</templates>
